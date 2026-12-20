@@ -19,7 +19,7 @@
 在 GitHub 網頁上改檔案或上傳照片 → 按 Commit changes → 等 1～2 分鐘 → 網站自動更新
 ```
 
-網站更新靠的是「GitHub 一有變動，Netlify 就自動重新部署」。如果你按了 Commit 但網站一直沒變，請看第 7 節。
+網站更新靠的是「GitHub 一有變動，Netlify 就自動重新部署」（前提是你的 Netlify 已經連結到這個 GitHub 專案，並且是從 `main` 分支部署）。如果你按了 Commit 但網站一直沒變，請看第 7 節。
 
 ---
 
