@@ -1,0 +1,14 @@
+# 純靜態網站：不需要建置指令，直接發布根目錄
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/projects/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
