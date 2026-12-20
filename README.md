@@ -15,7 +15,7 @@
 
 - `assets/img/`：首頁、About、FAQ、Contact 共用的照片與 Logo 圖。
 - `projects/img/`：案例頁照片，檔名 `cNN-KK.jpg`（NN = 第幾個案例，KK = 第幾張）。
-- 站內連結使用 `/about/`、`/projects/` 這類路徑，部署後即可互相連結。
+- 站內連結全部是相對路徑（例如 `about/index.html`、`../projects/index.html`），放在 Netlify、GitHub Pages、Cloudflare Pages 或直接在電腦上開檔都能互相連結。
 
 ## 部署到 Netlify
 
