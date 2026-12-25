@@ -171,7 +171,7 @@ if('IntersectionObserver' in window){
  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
  els.forEach(function(e){io.observe(e)});
 }
-/* form → mailto (no data leaves the browser except via the visitor's own mail app) */
+/* form → Web3Forms → email; Gmail / mailto are the fallback if sending fails */
 var TO='svtateez05261024@gmail.com',fm=$('#fm'),ok=$('#ok'),url='',txt='';
 var L={name:'稱呼',contact:'聯絡方式',type:'案件類型',size:'坪數',plan:'想要了解的服務方案',budget:'預算',time:'近期可諮詢時段',note:'其他詳細說明'};
 function chk(el){var bad=el.required&&!el.value.trim();el.closest('.f').classList.toggle('err',bad);return !bad}
@@ -187,10 +187,10 @@ fm.addEventListener('submit',function(e){
  url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO)+'&su='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt);$('#again').href=url;$('#mt').href='mailto:'+TO+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt);
  var sb=fm.querySelector('.sb');sb.disabled=true;sb.textContent='送出中⋯';
  function show(y){$('#okY').hidden=!y;$('#okN').hidden=y;ok.classList.add('on');sb.disabled=false;sb.textContent='預約諮詢';if(y){fm.reset();fm.style.display='none'}ok.scrollIntoView({behavior:'smooth',block:'center'})}
- var body={_subject:sub,_template:'table',_captcha:'false'};Object.keys(L).forEach(function(k){body[L[k]]=d[k]||'（無）'});
- if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.contact))body._replyto=d.contact;
- fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
-  .then(function(r){return r.json().then(function(j){return r.ok&&String(j.success)!=='false'})}).then(show,function(){show(false)});
+ var body={access_key:'12f493b2-002e-4a1a-8c62-3be78fa51f22',subject:sub,from_name:'Homentist 官網預約'};Object.keys(L).forEach(function(k){body[L[k]]=d[k]||'（無）'});
+ if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.contact))body.replyto=d.contact;
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){return r.json().then(function(j){if(!(r.ok&&j.success===true))console.warn('Web3Forms:',j.message);return r.ok&&j.success===true})}).then(show,function(){show(false)});
 });
 $('#again').addEventListener('click',function(e){if(!url)e.preventDefault()});$('#mt').addEventListener('click',function(e){if(!url)e.preventDefault()});
 $('#cp').addEventListener('click',function(){var b=this;function done(){b.textContent='已複製 ✓'}
